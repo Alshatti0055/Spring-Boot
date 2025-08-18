@@ -1,0 +1,51 @@
+server:
+  port: 8081
+
+spring:
+  security:
+    oauth2:
+      client:
+        provider:
+          baeldung-keycloak:
+            issuer-uri: http://localhost:9090/realms/baeldung-keycloak
+        registration:
+          keycloak:
+            provider: baeldung-keycloak
+            authorization-grant-type: authorization_code
+            client-id: baeldung-keycloak-confidential
+            client-secret: secret
+            scope: openid
+
+
+logging:
+  level:
+    org:
+      springframework:
+        security: DEBUG
+
+jwt:
+  auth:
+    converter:
+      resource-id: demo
+      principle-attribute: preferred_username
+
+  application:
+    name: demo
+  freemarker:
+    template-loader-path: classpath:/templates/
+    suffix: .ftl
+    charset: UTF-8
+    cache: false
+  mvc:
+    view:
+      prefix:
+      suffix:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/userbookdb
+    username: postgres
+    password: gggigiu
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false

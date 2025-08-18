@@ -15,12 +15,5 @@ public class HelloController {
     public String admin() {
         return "Hello Admin!";
     }
-
-    @GetMapping("/")
-    public String home() {
-        return "Home Page - Authenticated";
-    }
-
-
-
+    
 }

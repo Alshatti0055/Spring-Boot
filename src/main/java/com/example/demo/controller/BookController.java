@@ -6,11 +6,13 @@ import com.example.demo.repository.BookRepository;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
 @Controller
+@RequestMapping("/books")
 public class BookController {
 
     private final BookRepository bookRepository;
@@ -26,7 +28,7 @@ public class BookController {
         return "books";
     }
 
-    @PostMapping("/books/add")
+    @PostMapping("/add")
     public String addBook(@RequestParam String title, @RequestParam String author) {
         Book book = new Book();
         book.setTitle(title);
