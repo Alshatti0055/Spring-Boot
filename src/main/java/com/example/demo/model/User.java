@@ -17,7 +17,6 @@ public class User {
     private String email;
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
-    @JsonIgnore
     private List<Book> books = new ArrayList<>();
 
 

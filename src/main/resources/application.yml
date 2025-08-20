@@ -1,0 +1,30 @@
+server:
+  port: 8081
+
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          keycloak:
+            client-id: springboot-client
+            client-secret: YOUR_CLIENT_SECRET
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            scope: openid, profile, email
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:8080/realms/myrealm
+            user-name-attribute: preferred_username
+
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/myrealm
+
+keycloak:
+  realm: myrealm
+  auth-server-url: http://localhost:8080
+  resource: springboot-client
+  credentials:
+    secret: YOUR_CLIENT_SECRET
+  bearer-only: true

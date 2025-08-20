@@ -1,35 +1,38 @@
 package com.example.demo.controller;
 
+import ch.qos.logback.core.model.Model;
 import com.example.demo.model.Book;
-import com.example.demo.model.User;
 import com.example.demo.repository.BookRepository;
-import com.example.demo.repository.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
-@RestController
-@RequestMapping("/books")
+@Controller
 public class BookController {
-    @Autowired
-    private BookRepository bookRepository;
-    @Autowired private UserRepository userRepository;
 
-    @PostMapping
-    public Book createBook(@RequestBody Book book) {
-        return bookRepository.save(book);
+    private final BookRepository bookRepository;
+
+    public BookController(BookRepository bookRepository) {
+        this.bookRepository = bookRepository;
     }
 
-    @PostMapping("/assign")
-    public Book assignBookToUser(@RequestParam Long userId, @RequestBody Book book) {
-        User user = userRepository.findById(userId).orElseThrow();
-        book.setUser(user);
-        return bookRepository.save(book);
+    @GetMapping("/")
+    public String home(Model model) {
+        List<Book> books = bookRepository.findAll();
+        model.addText("books");
+        return "books";
     }
 
-    @GetMapping
-    public List<Book> getAllBooks() {
-        return bookRepository.findAll();
+    @PostMapping("/books/add")
+    public String addBook(@RequestParam String title, @RequestParam String author) {
+        Book book = new Book();
+        book.setTitle(title);
+        book.setAuthor(author);
+        book.setAvailable(true);
+        bookRepository.save(book);
+        return "redirect:/";
     }
 }

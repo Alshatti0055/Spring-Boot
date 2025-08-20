@@ -2,33 +2,41 @@ package com.example.demo.model;
 
 import jakarta.persistence.*;
 
-@Entity
-@Table(name = "books")
-public class Book {
+import java.util.ArrayList;
+import java.util.List;
 
+@Entity
+public class Book {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
     private String title;
-
     private String author;
+    private boolean available = true;
+
+    @OneToMany(mappedBy = "book", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Loan> loans = new ArrayList<>();
 
     @ManyToOne
-    @JoinColumn(name = "user_id") // المفتاح الأجنبي
+    @JoinColumn(name = "user_id")
     private User user;
+    public Book() {
+    }
 
-    // ✅ Constructor فارغ (مطلوب من Hibernate)
-    public Book() {}
-
-    // ✅ Constructor كامل (اختياري)
-    public Book(Long id, String title, String author) {
+    public Book(Long id, String title, String author, boolean available) {
         this.id = id;
         this.title = title;
         this.author = author;
+        this.available = available;
     }
 
-    // Getters & Setters
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
 
     public Long getId() {
         return id;
@@ -54,12 +62,12 @@ public class Book {
         this.author = author;
     }
 
-    public User getUser() {
-        return user;
+    public boolean isAvailable() {
+        return available;
     }
 
-    public void setUser(User user) {
-        this.user = user;
+    public void setAvailable(boolean available) {
+        this.available = available;
     }
 
     @Override
@@ -68,7 +76,7 @@ public class Book {
                 "id=" + id +
                 ", title='" + title + '\'' +
                 ", author='" + author + '\'' +
-                ", user=" + (user != null ? user.getName() : "null") +
+                ", available=" + available +
                 '}';
     }
 }
