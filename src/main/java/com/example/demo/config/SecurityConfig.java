@@ -75,6 +75,9 @@ public class SecurityConfig {
             requests.requestMatchers("/", "/favicon.ico").permitAll();
             requests.requestMatchers("/nice").hasAuthority("NICE");
             requests.requestMatchers("/nice_page").hasAuthority("NICE");
+            requests.requestMatchers("/admin/**").hasRole("admin");
+            requests.requestMatchers("/user/**").hasRole("user");
+
             requests.anyRequest().authenticated(); // Changed from denyAll to authenticated
         });
 
